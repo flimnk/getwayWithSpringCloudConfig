@@ -1,3 +1,49 @@
+server:
+  port: 8080
+
 spring:
   application:
-    name: getwayWithSpringCloudConfig
+    name: gateway
+
+  cloud:
+    gateway:
+      default-filters:
+        - RemoveRequestHeader=Cookie
+      routes:
+        # Rota liberada para o AUTH-SERVICE
+        - id: auth-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/auth/**
+
+
+
+        - id: professorEscolaFormacaoService
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/**
+
+        - id: cursoMatrizDiciplinaServiceWithSpring
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api2/**
+
+        - id: agendamentoServiceWithSpring
+          uri: http://localhost:8085
+          predicates:
+            - Path=/apiv4/**
+
+
+
+
+
+jwt:
+  secret: kg2OTmb0NRhLzS7ZfluwbEkU4cJNcC0jPVnmJCUrvUiieRUhB21WCG2g6d6n8GW3
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.web: DEBUG
+    org.springframework.security.oauth2: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+    reactor.netty.http.client: DEBUG
+    reactor.netty.http.server: DEBUG

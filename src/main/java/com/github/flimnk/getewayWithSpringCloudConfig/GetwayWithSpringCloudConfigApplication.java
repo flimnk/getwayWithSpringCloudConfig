@@ -1,4 +1,4 @@
-package com.github.flimnk.getwayWithSpringCloudConfig;
+package com.github.flimnk.getewayWithSpringCloudConfig;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

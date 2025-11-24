@@ -1,4 +1,4 @@
-package com.github.flimnk.getwayWithSpringCloudConfig;
+package com.github.flimnk.getewayWithSpringCloudConfig;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
